@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetMap — карта на мрежата</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header id="toolbar">
+  <div class="brand">🗺️ NetMap <span style="font-weight:400;color:var(--muted);font-size:12px">v__VERSION__</span></div>
+  <div class="group">
+    <button id="btnQuick" title="ARP/ping + mDNS/SSDP/NetBIOS (~30 s)">⟳ Бързо сканиране</button>
+    <button id="btnDeep" title="+ отворени портове, версии на софтуера, ОС (няколко минути)">🔬 Дълбоко</button>
+  </div>
+  <div id="scanBox" class="hidden">
+    <div class="bar"><div id="scanBar"></div></div>
+    <span id="scanPhase"></span>
+  </div>
+  <div class="group">
+    <select id="layoutSel" title="Подреди картата">
+      <option value="">Подреди…</option>
+      <option value="tree">Дърво</option>
+      <option value="cose">Органично</option>
+      <option value="concentric">Кръг</option>
+      <option value="grid">Решетка</option>
+    </select>
+    <button id="btnAdd" title="Добави ръчно устройство (напр. неуправляем суич, AP)">➕ Устройство</button>
+    <button id="btnConnect" title="Кликни устройство, после към какво е закачено">🔗 Свържи</button>
+  </div>
+  <input id="search" type="search" placeholder="Търси IP, MAC, име, производител…">
+  <label class="chk"><input type="checkbox" id="showOffline" checked> офлайн</label>
+  <label class="chk"><input type="checkbox" id="showHidden"> скрити</label>
+  <div class="group right">
+    <button id="btnPng" title="Свали картата като PNG">⬇ PNG</button>
+    <a id="btnJson" class="btn" href="/api/export" title="Свали картата като JSON">⬇ JSON</a>
+    <button id="btnImport" title="Зареди карта от JSON">⬆ Импорт</button>
+    <input type="file" id="importFile" accept=".json" hidden>
+    <button id="btnSettings" title="Настройки">⚙</button>
+    <button id="btnLogout" class="hidden" title="Изход">⎋</button>
+  </div>
+</header>
+
+<main>
+  <div id="cy"></div>
+  <div id="hint" class="hidden"></div>
+  <div id="pendingBar"></div>
+  <div id="legend">
+    <span><i class="ln lan"></i>LAN</span>
+    <span><i class="ln wifi"></i>Wi-Fi</span>
+    <span><i class="ln virtual"></i>виртуална</span>
+    <span><i class="ln vpn"></i>VPN</span>
+    <span><i class="ln unknown"></i>неизвестна</span>
+    <span><i class="nd new"></i>ново</span>
+    <span><i class="nd off"></i>офлайн</span>
+  </div>
+  <aside id="side"></aside>
+</main>
+
+<script src="/static/vendor/cytoscape.min.js"></script>
+<div id="modal" class="hidden"><div class="box" id="modalBox"></div></div>
+<script src="/static/app.js"></script>
+<script src="/static/manage.js"></script>
+</body>
+</html>

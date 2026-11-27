@@ -1,0 +1,15 @@
+# NetMap. Install: curl -fsSL https://raw.githubusercontent.com/atanasoww/netmap/main/install.sh | sudo bash
+services:
+  netmap:
+    image: ghcr.io/atanasoww/netmap:latest
+    # build: .                     # for development: build from this folder instead of pulling the image
+    container_name: netmap
+    network_mode: host              # needed for ARP/MAC, mDNS and SSDP on the local network (Linux only)
+    cap_add: [NET_RAW, NET_ADMIN]   # raw sockets for nmap (ARP, OS detection)
+    environment:
+      - NETMAP_PORT=${NETMAP_PORT:-8088}
+      - TZ=${TZ:-Europe/Sofia}
+    volumes:
+      - ./data:/app/data            # map, settings (incl. password hash), backups, audit log
+      # - ./config.toml:/app/config.toml:ro   # optional: settings as a file instead of the web UI
+    restart: unless-stopped

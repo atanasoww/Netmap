@@ -1,0 +1,9 @@
+.git
+.github
+data
+.venv
+config.toml
+__pycache__
+*.pyc
+run.bat
+run.sh

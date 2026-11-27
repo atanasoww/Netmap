@@ -1,0 +1,4 @@
+flask>=3.0
+psutil>=5.9
+zeroconf>=0.130
+waitress>=3.0
